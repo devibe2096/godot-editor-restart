@@ -2,7 +2,7 @@
 
 [English](#english) | [日本語](#日本語)
 
-![Editor Restart in action: click the restart button, see the unsaved scenes, then cancel or restart](docs/demo.gif)
+![Editor Restart in action: click the restart button, see the unsaved scenes, then cancel or restart](docs/demo.webp)
 
 ## English
 
@@ -30,7 +30,7 @@ Adds a **one-click editor restart button** to the Godot editor's main toolbar (n
 
 Godotエディターのメインツールバー（「プロジェクトを実行」ボタンの隣）に、**ワンクリックでエディターを再起動するボタン**を追加します。
 
-上の GIF は、2つのシーンを編集したまま再起動ボタン（↻）を押し、未保存の一覧を確かめてから「Cancel」で戻る様子です（仮のシーンを使った例）。
+上のアニメーションは、2つのシーンを編集したまま再起動ボタン（↻）を押し、未保存の一覧を確かめてから「Cancel」で戻る様子です（仮のシーンを使った例）。
 
 ![「プロジェクトを実行」の左にある再起動ボタン](docs/toolbar.png)
 
