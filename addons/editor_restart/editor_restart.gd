@@ -12,6 +12,7 @@ const ICON_NAME: StringName = &"Reload"
 const RUN_PROJECT_ICON_NAME: StringName = &"MainPlay"
 const ICON_TYPE: StringName = &"EditorIcons"
 const MAX_DISPLAYED_ITEMS: int = 12
+const NEW_SCENE_LABEL: String = "(new scene)"
 
 var restart_button: Button
 var unsaved_dialog: ConfirmationDialog
@@ -26,13 +27,15 @@ func _enter_tree() -> void:
 	restart_button.flat = true
 	restart_button.pressed.connect(_on_restart_pressed)
 
+	var editor_base: Control = plugin_ref.get_editor_interface().get_base_control()
+
 	unsaved_dialog = ConfirmationDialog.new()
 	unsaved_dialog.title = "Unsaved Changes"
 	unsaved_dialog.ok_button_text = "Restart Without Saving"
 	unsaved_dialog.cancel_button_text = "Cancel"
 	unsaved_dialog.min_size = Vector2i(560, 0)
 	unsaved_dialog.confirmed.connect(_restart_without_saving)
-	plugin_ref.get_editor_interface().get_base_control().add_child(unsaved_dialog)
+	editor_base.add_child(unsaved_dialog)
 
 	unsaved_list = ItemList.new()
 	unsaved_list.custom_minimum_size = Vector2(520, 180)
@@ -41,7 +44,6 @@ func _enter_tree() -> void:
 	unsaved_list.item_clicked.connect(_on_unsaved_item_clicked)
 	unsaved_dialog.add_child(unsaved_list)
 
-	var editor_base: Control = plugin_ref.get_editor_interface().get_base_control()
 	if editor_base.has_theme_icon(ICON_NAME, ICON_TYPE):
 		restart_button.icon = editor_base.get_theme_icon(ICON_NAME, ICON_TYPE)
 	else:
@@ -121,7 +123,7 @@ func _get_unsaved_items() -> PackedStringArray:
 	var editor_interface := plugin_ref.get_editor_interface()
 
 	for path: String in editor_interface.get_unsaved_scenes():
-		var display_path := path if not path.is_empty() else "(new scene)"
+		var display_path := path if not path.is_empty() else NEW_SCENE_LABEL
 		items.append("Scene: %s" % display_path)
 		found_paths[path] = true
 
@@ -198,7 +200,7 @@ func _on_unsaved_item_clicked(
 		return
 	var path := str(metadata.get("path", ""))
 	var kind := str(metadata.get("kind", ""))
-	if path.is_empty() or path == "(new scene)":
+	if path.is_empty() or path == NEW_SCENE_LABEL:
 		return
 
 	unsaved_dialog.hide()
